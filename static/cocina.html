@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cocina — La Buena Mesa</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="hero hero-compact">
+    <div class="container hero-content">
+      <div class="brand-badge">Pantalla de cocina</div>
+      <h1>La Buena Mesa</h1>
+      <div class="hero-meta">
+        <span id="reloj">--:--</span>
+        <span class="dot">•</span>
+        <span id="syncStatus">Conectando…</span>
+      </div>
+      <a class="hero-link" href="/">← Volver al menú</a>
+    </div>
+  </header>
+
+  <main class="container kitchen-main">
+    <section class="stats-row" aria-label="Resumen del día">
+      <div class="stat-card">
+        <span class="stat-label">Pedidos hoy</span>
+        <strong id="statPedidos">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Vendido hoy</span>
+        <strong id="statVendido">$0.00</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Ticket promedio</span>
+        <strong id="statPromedio">$0.00</strong>
+      </div>
+      <div class="stat-card stat-top">
+        <span class="stat-label">Más pedidos hoy</span>
+        <ol id="statTop"><li class="stat-empty">Sin pedidos todavía</li></ol>
+      </div>
+    </section>
+
+    <section class="board" id="board" aria-label="Pedidos en curso">
+      <div class="board-col" data-estado="pendiente">
+        <header class="board-col-head">
+          <h2>Pendientes</h2>
+          <span class="count" id="count-pendiente">0</span>
+        </header>
+        <div class="board-list" id="col-pendiente"></div>
+      </div>
+      <div class="board-col" data-estado="preparando">
+        <header class="board-col-head">
+          <h2>Preparando</h2>
+          <span class="count" id="count-preparando">0</span>
+        </header>
+        <div class="board-list" id="col-preparando"></div>
+      </div>
+      <div class="board-col" data-estado="listo">
+        <header class="board-col-head">
+          <h2>Listos para servir</h2>
+          <span class="count" id="count-listo">0</span>
+        </header>
+        <div class="board-list" id="col-listo"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>La Buena Mesa · Se actualiza automáticamente cada 5 segundos</p>
+    </div>
+  </footer>
+
+  <script src="/static/sakura.js"></script>
+  <script src="/static/cocina.js"></script>
+</body>
+</html>
