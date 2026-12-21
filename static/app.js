@@ -151,7 +151,7 @@ function renderCart() {
   if (entries.length === 0) {
     els.cartItems.innerHTML = `
       <div class="empty-cart">
-        <div class="empty-icon">🍽️</div>
+        <div class="empty-icon">🌸</div>
         <p>Tu pedido está vacío.</p>
         <span>Elige platillos del menú para comenzar.</span>
       </div>

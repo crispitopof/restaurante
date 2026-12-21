@@ -13,3 +13,6 @@ env/
 # Editores / IDEs
 .vscode/
 .idea/
+
+# Base de datos local de pedidos
+pedidos.db

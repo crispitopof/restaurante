@@ -1,18 +1,21 @@
+/* Tema: flor de sakura (cerezo japonés) */
 :root {
-  --bg: #faf7f2;
+  --bg: #fff6f8;
   --surface: #ffffff;
-  --surface-alt: #f4eee5;
-  --ink: #1c1917;
-  --ink-muted: #6b6259;
-  --accent: #b8421b;
-  --accent-hover: #973212;
-  --accent-soft: #fdf0eb;
-  --gold: #c98a2c;
-  --border: #e7dfd4;
+  --surface-alt: #fceef3;
+  --ink: #33212b;
+  --ink-muted: #7d6370;
+  --accent: #c2416e;
+  --accent-hover: #a12f58;
+  --accent-soft: #fde7ef;
+  --blossom: #f7b6c8;
+  --border: #f2dbe4;
   --radius: 16px;
   --radius-sm: 10px;
-  --shadow: 0 8px 24px rgba(28, 25, 23, 0.06);
-  --shadow-lg: 0 18px 48px rgba(28, 25, 23, 0.16);
+  --shadow: 0 8px 24px rgba(120, 40, 80, 0.07);
+  --shadow-lg: 0 18px 48px rgba(80, 25, 55, 0.2);
+  --sakura-flor: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-24 -24 48 48'><g fill='%23ffc2d4' stroke='%23e47a9e' stroke-width='1.2'><path id='p' d='M0 -3C-9 -8 -11 -18 -4.5 -22L0 -18.5L4.5 -22C11 -18 9 -8 0 -3Z'/><use href='%23p' transform='rotate(72)'/><use href='%23p' transform='rotate(144)'/><use href='%23p' transform='rotate(216)'/><use href='%23p' transform='rotate(288)'/></g><circle r='4.5' fill='%23d94f7c'/></svg>");
+  --sakura-patron: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'><defs><g id='f'><path id='p' d='M0 -3C-9 -8 -11 -18 -4.5 -22L0 -18.5L4.5 -22C11 -18 9 -8 0 -3Z'/><use href='%23p' transform='rotate(72)'/><use href='%23p' transform='rotate(144)'/><use href='%23p' transform='rotate(216)'/><use href='%23p' transform='rotate(288)'/></g><path id='q' d='M0 0C4 -6 12 -6 14 0C12 6 4 6 0 0Z'/></defs><g fill='%23f4a7bf' fill-opacity='.22'><use href='%23f' transform='translate(46 52) scale(.95) rotate(12)'/><use href='%23f' transform='translate(176 128) scale(.62) rotate(40)'/><use href='%23f' transform='translate(92 196) scale(.45) rotate(-18)'/><use href='%23q' transform='translate(150 40) rotate(35)'/><use href='%23q' transform='translate(30 140) rotate(-50) scale(.8)'/><use href='%23q' transform='translate(210 214) rotate(110) scale(.7)'/></g></svg>");
 }
 
 *,
@@ -25,6 +28,8 @@ body {
   margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   background-color: var(--bg);
+  background-image: var(--sakura-patron), linear-gradient(180deg, #fff7f9 0%, #fdedf3 100%);
+  background-attachment: fixed;
   color: var(--ink);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
@@ -40,14 +45,109 @@ body {
 /* Hero */
 .hero {
   position: relative;
+  /* Yozakura: cerezos en flor bajo el cielo nocturno */
   background:
-    radial-gradient(circle at 20% 20%, rgba(201, 138, 44, 0.25), transparent 55%),
-    radial-gradient(circle at 85% 30%, rgba(184, 66, 27, 0.28), transparent 50%),
-    linear-gradient(135deg, #1b1714 0%, #2c221d 60%, #1c1917 100%);
-  color: #fffdf9;
+    radial-gradient(circle at 50% 130%, rgba(255, 170, 200, 0.38), transparent 60%),
+    radial-gradient(circle at 14% 8%, rgba(255, 183, 206, 0.22), transparent 45%),
+    radial-gradient(circle at 88% 24%, rgba(214, 102, 150, 0.3), transparent 50%),
+    linear-gradient(160deg, #2a1830 0%, #48263f 55%, #2b1a2d 100%);
+  color: #fff8fb;
   padding: 56px 0 48px;
   overflow: hidden;
-  border-bottom: 3px solid var(--gold);
+  border-bottom: 3px solid var(--blossom);
+}
+
+.hero-branch {
+  position: absolute;
+  z-index: 0;
+  top: -6px;
+  left: -12px;
+  width: min(440px, 46vw);
+  height: auto;
+  aspect-ratio: 460 / 240;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.3));
+}
+
+.hero-branch-right {
+  top: auto;
+  left: auto;
+  right: -12px;
+  bottom: -34px;
+  width: min(360px, 38vw);
+  transform: scale(-1, -1);
+  opacity: 0.9;
+}
+
+.hero-link {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 7px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 190, 210, 0.45);
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffd3e0;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.hero-link:hover {
+  background: rgba(255, 190, 210, 0.18);
+  color: #fff;
+}
+
+.sakura-sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+/* Pétalos cayendo */
+.petal-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.petal {
+  position: absolute;
+  top: -6vh;
+  left: var(--x);
+  width: var(--size);
+  height: calc(var(--size) * 0.8);
+  animation: petal-fall var(--fall) linear var(--delay) infinite;
+}
+
+.petal::before {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 150% 0 150% 0;
+  background: linear-gradient(135deg, #ffe6ee 0%, #ffb6cb 60%, #f68fb0 100%);
+  box-shadow: 0 1px 2px rgba(194, 65, 110, 0.18);
+  opacity: 0.85;
+  animation: petal-sway var(--sway) ease-in-out var(--delay) infinite alternate;
+}
+
+@keyframes petal-fall {
+  to {
+    transform: translate(var(--drift), 112vh);
+  }
+}
+
+@keyframes petal-sway {
+  from {
+    transform: translateX(-14px) rotate(0deg) rotateX(0deg);
+  }
+  to {
+    transform: translateX(14px) rotate(230deg) rotateX(65deg);
+  }
 }
 
 .hero-content {
@@ -61,8 +161,8 @@ body {
   font-size: 0.78rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #f3c87a;
-  border: 1px solid rgba(243, 200, 122, 0.4);
+  color: #ffc9d9;
+  border: 1px solid rgba(255, 201, 217, 0.4);
   padding: 6px 14px;
   border-radius: 999px;
   margin-bottom: 14px;
@@ -80,7 +180,7 @@ body {
 .hero-subtitle {
   max-width: 560px;
   margin: 12px auto 20px;
-  color: #ded6cc;
+  color: #f2dce5;
   font-size: 1.05rem;
 }
 
@@ -90,11 +190,11 @@ body {
   justify-content: center;
   gap: 10px;
   font-size: 0.88rem;
-  color: #cfc4b7;
+  color: #e6c9d5;
 }
 
 .hero-meta .dot {
-  color: var(--gold);
+  color: #ff9fbd;
 }
 
 /* Main layout */
@@ -145,7 +245,7 @@ body {
   background: var(--accent);
   border-color: var(--accent);
   color: #fff;
-  box-shadow: 0 4px 12px rgba(184, 66, 27, 0.26);
+  box-shadow: 0 4px 12px rgba(194, 65, 110, 0.26);
 }
 
 .search-wrap {
@@ -167,7 +267,7 @@ body {
 
 .search-wrap input:focus {
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(184, 66, 27, 0.12);
+  box-shadow: 0 0 0 3px rgba(194, 65, 110, 0.12);
 }
 
 /* Menu sections & cards */
@@ -185,11 +285,19 @@ body {
   color: var(--ink);
 }
 
+.category-heading::before {
+  content: "";
+  flex: none;
+  width: 26px;
+  height: 26px;
+  background: var(--sakura-flor) center / contain no-repeat;
+}
+
 .category-heading::after {
   content: "";
   flex: 1;
   height: 1px;
-  background: var(--border);
+  background: linear-gradient(90deg, var(--blossom), var(--border) 40%, transparent);
 }
 
 .dishes-grid {
@@ -213,13 +321,13 @@ body {
 
 .dish-card:hover {
   transform: translateY(-2px);
-  border-color: #d6c8b6;
-  box-shadow: 0 12px 28px rgba(28, 25, 23, 0.09);
+  border-color: #ecc3d3;
+  box-shadow: 0 12px 28px rgba(120, 40, 80, 0.11);
 }
 
 .dish-card.in-cart {
   border-color: var(--accent);
-  background: linear-gradient(180deg, #ffffff 0%, #fffaf7 100%);
+  background: linear-gradient(180deg, #ffffff 0%, #fff5f8 100%);
 }
 
 .dish-top {
@@ -568,7 +676,7 @@ body {
 }
 
 .btn-secondary:hover {
-  background: #eae1d4;
+  background: #f8e1ea;
 }
 
 /* Footer */
@@ -584,7 +692,7 @@ body {
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(28, 25, 23, 0.62);
+  background: rgba(51, 33, 43, 0.55);
   backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
@@ -616,8 +724,8 @@ body {
   height: 46px;
   margin: 0 auto 10px;
   border-radius: 50%;
-  background: #e6f5ec;
-  color: #16794c;
+  background: var(--accent-soft);
+  color: var(--accent);
   font-size: 1.4rem;
   font-weight: 800;
   display: flex;
@@ -635,6 +743,17 @@ body {
   margin: 4px 0 0;
   font-size: 0.84rem;
   color: var(--ink-muted);
+}
+
+.ticket-note {
+  display: inline-block;
+  margin: 10px 0 0;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.82rem;
+  font-weight: 600;
 }
 
 .ticket-body {
@@ -682,6 +801,238 @@ body {
   border-radius: var(--radius);
 }
 
+/* Pantalla de cocina */
+.hero-compact {
+  padding: 34px 0 30px;
+}
+
+.sync-error {
+  color: #ffb4b4;
+  font-weight: 700;
+}
+
+.kitchen-main {
+  padding-top: 28px;
+  padding-bottom: 56px;
+}
+
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  box-shadow: var(--shadow);
+}
+
+.stat-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.stat-card strong {
+  font-size: 1.7rem;
+  font-weight: 800;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-top ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 0.88rem;
+}
+
+.stat-top li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.stat-top li b {
+  color: var(--accent);
+}
+
+.stat-top .stat-empty {
+  color: var(--ink-muted);
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  align-items: start;
+}
+
+.board-col {
+  --col-color: var(--accent);
+  min-height: 240px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.62);
+  backdrop-filter: blur(3px);
+}
+
+.board-col[data-estado="pendiente"] {
+  --col-color: #d9962b;
+}
+
+.board-col[data-estado="listo"] {
+  --col-color: #2f8f5b;
+}
+
+.board-col-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  padding: 2px 4px 10px;
+  border-bottom: 2px solid var(--col-color);
+}
+
+.board-col-head h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.2rem;
+}
+
+.board-col-head h2::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--col-color);
+}
+
+.count {
+  min-width: 30px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.board-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.board-empty {
+  margin: 0;
+  padding: 28px 8px;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+}
+
+.order-card {
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--col-color);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.order-card.is-late {
+  border-color: #efb7b7;
+  border-left-color: #c0392b;
+  background: #fff8f8;
+}
+
+.order-card.is-new {
+  animation: order-in 0.9s ease;
+}
+
+@keyframes order-in {
+  from {
+    transform: translateY(-10px) scale(0.97);
+    box-shadow: 0 0 0 8px rgba(194, 65, 110, 0.28);
+  }
+}
+
+.order-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.order-mesa {
+  margin: 2px 0 0;
+  font-size: 1.15rem;
+}
+
+.order-cliente {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+}
+
+.order-time {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.is-late .order-time {
+  color: #b0302a;
+}
+
+.order-items {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 12px 0 14px;
+  padding: 10px 0 0;
+  border-top: 1px dashed var(--border);
+  list-style: none;
+  font-size: 0.92rem;
+}
+
+.order-items .qty {
+  display: inline-block;
+  min-width: 2.2em;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.btn-advance {
+  padding: 9px 14px;
+  font-size: 0.9rem;
+}
+
+.board-col[data-estado="listo"] .btn-advance {
+  background: #2f8f5b;
+}
+
+.board-col[data-estado="listo"] .btn-advance:hover:not(:disabled) {
+  background: #237049;
+}
+
 /* Responsive */
 @media (max-width: 960px) {
   .layout {
@@ -690,6 +1041,20 @@ body {
 
   .cart-panel {
     position: static;
+  }
+
+  .stats-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .board {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .hero-branch {
+    opacity: 0.45;
   }
 }
 
