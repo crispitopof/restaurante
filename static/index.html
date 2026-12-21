@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Buena Mesa — Menú del Restaurante</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+      <div class="brand-badge">Cocina Mexicana Contemporánea</div>
+      <h1>La Buena Mesa</h1>
+      <p class="hero-subtitle">
+        Ingredientes frescos de temporada, recetas artesanales y el sabor auténtico de casa.
+      </p>
+      <div class="hero-meta">
+        <span>Abierto hoy · 12:00 – 23:00</span>
+        <span class="dot">•</span>
+        <span>Precios en MXN (más 16% IVA)</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container layout">
+    <section class="menu-section" aria-label="Menú del restaurante">
+      <div class="controls-bar">
+        <nav class="category-tabs" id="categoryTabs" aria-label="Categorías del menú">
+          <!-- Renderizado dinámicamente -->
+        </nav>
+        <div class="search-wrap">
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Buscar platillo o ingrediente..."
+            aria-label="Buscar platillo"
+          />
+        </div>
+      </div>
+
+      <div id="menuContainer" class="menu-groups">
+        <p class="loading">Cargando menú...</p>
+      </div>
+    </section>
+
+    <aside class="cart-panel" aria-label="Tu pedido actual">
+      <div class="cart-card">
+        <div class="cart-header">
+          <div>
+            <h2>Tu Pedido</h2>
+            <p class="cart-sub" id="cartCountLabel">0 platillos seleccionados</p>
+          </div>
+          <button type="button" id="clearCartBtn" class="btn-link" hidden>Vaciar</button>
+        </div>
+
+        <div class="customer-fields">
+          <label>
+            <span>Nombre</span>
+            <input type="text" id="clienteInput" placeholder="Ej. Ana López" />
+          </label>
+          <label>
+            <span>Mesa</span>
+            <input type="text" id="mesaInput" placeholder="Ej. Mesa 4" />
+          </label>
+        </div>
+
+        <div id="cartItems" class="cart-items">
+          <div class="empty-cart">
+            <div class="empty-icon">🍽️</div>
+            <p>Tu pedido está vacío.</p>
+            <span>Elige platillos del menú para comenzar.</span>
+          </div>
+        </div>
+
+        <div class="tip-section">
+          <span class="tip-label">Propina sugerida</span>
+          <div class="tip-buttons" id="tipButtons">
+            <button type="button" class="tip-btn" data-tip="0">0%</button>
+            <button type="button" class="tip-btn active" data-tip="10">10%</button>
+            <button type="button" class="tip-btn" data-tip="15">15%</button>
+            <button type="button" class="tip-btn" data-tip="20">20%</button>
+          </div>
+        </div>
+
+        <div class="totals">
+          <div class="total-row">
+            <span>Subtotal</span>
+            <span id="subtotalVal">$0.00</span>
+          </div>
+          <div class="total-row">
+            <span id="ivaLabel">IVA (16%)</span>
+            <span id="ivaVal">$0.00</span>
+          </div>
+          <div class="total-row">
+            <span id="tipLabel">Propina (10%)</span>
+            <span id="tipVal">$0.00</span>
+          </div>
+          <div class="total-row grand-total">
+            <span>Total</span>
+            <span id="totalVal">$0.00</span>
+          </div>
+        </div>
+
+        <button type="button" id="checkoutBtn" class="btn-primary" disabled>
+          Finalizar Pedido
+        </button>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>La Buena Mesa · Menú interactivo servido con Python + HTML + CSS</p>
+    </div>
+  </footer>
+
+  <!-- Modal de Ticket -->
+  <div id="ticketModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="ticketTitle">
+    <div class="modal-card">
+      <div class="ticket-header">
+        <div class="ticket-check">✓</div>
+        <h3 id="ticketTitle">¡Pedido Confirmado!</h3>
+        <p id="ticketMeta" class="ticket-meta"></p>
+      </div>
+      <div id="ticketBody" class="ticket-body"></div>
+      <div class="modal-actions">
+        <button type="button" id="printTicketBtn" class="btn-secondary">Imprimir Ticket</button>
+        <button type="button" id="closeModalBtn" class="btn-primary">Nuevo Pedido</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
